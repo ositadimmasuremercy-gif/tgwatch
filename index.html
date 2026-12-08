@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111a">
+<title>TGwatch - Connect. Share. Watch.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111a;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:#171925;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#a78bfa}
+.logo span{color:#fff}
+button{cursor:pointer;border:0}
+header button{background:#292b3b;color:white;border-radius:50%;padding:10px;font-size:18px}
+main{max-width:650px;margin:auto;padding:15px}
+.stories{display:flex;gap:15px;overflow-x:auto;padding:12px 0 20px}
+.story{text-align:center;min-width:65px;font-size:12px;color:#ccc}
+.story img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #9b75f7;padding:2px}
+h3{font-size:17px}
+.create,.post{background:#1b1e2c;border-radius:15px;padding:15px;margin-bottom:16px}
+.create input{width:100%;padding:14px;border:0;border-radius:25px;background:#292c3d;color:white;outline:none}
+.actions{display:flex;justify-content:space-around;margin-top:14px}
+.actions button,.post-actions button{background:none;color:#ddd;font-size:13px}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.post-head small{color:#999}
+.post p{line-height:1.5}
+.post-image{width:100%;border-radius:12px;max-height:400px;object-fit:cover}
+.post-actions{display:flex;gap:22px;padding-top:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191b28;display:flex;justify-content:space-around;padding:13px 5px;z-index:5}
+nav button{background:none;color:#aaa;font-size:12px}
+nav button.active{color:#ad8cff}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+#notice{color:#bda7ff;font-size:13px}
+@media(min-width:700px){main{padding-bottom:80px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">TG<span>watch</span></div>
+ <div>
+  <button onclick="alert('Search coming soon!')">⌕</button>
+  <button onclick="alert('Notifications coming soon!')">♧</button>
+ </div>
+</header>
+<main>
+ <h3>Stories</h3>
+ <div class="stories">
+  <div class="story"><img src="https://i.pravatar.cc/100?img=12"><br>Your story</div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=32"><br>Amara</div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=11"><br>David</div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=45"><br>Grace</div>
+  <div class="story"><img src="https://i.pravatar.cc/100?img=15"><br>Michael</div>
+ </div>
+ <div class="create">
+  <input id="newpost" placeholder="What's happening today?">
+  <div class="actions">
+   <button onclick="document.getElementById('newpost').focus()">📷 Photo</button>
+   <button onclick="document.getElementById('newpost').focus()">🎬 Video</button>
+   <button onclick="addPost()">✏️ Post</button>
+  </div>
+ </div>
+ <h3>Latest posts</h3>
+ <div id="feed">
+  <article class="post">
+   <div class="post-head">
+    <img class="avatar" src="https://i.pravatar.cc/100?img=12">
+    <div><b>Amara Johnson</b><br><small>@amara · 15 min ago</small></div>
+   </div>
+   <p>Life is beautiful when you appreciate the little things. ❤️</p>
+   <img class="post-image" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700">
+   <div class="post-actions">
+    <button onclick="like(this)">♡ Like <span>24</span></button>
+    <button onclick="comment()">💬 Comment</button>
+    <button onclick="sharePost()">↗ Share</button>
+   </div>
+  </article>
+  <article class="post">
+   <div class="post-head">
+    <img class="avatar" src="https://i.pravatar.cc/100?img=32">
+    <div><b>David Okoro</b><br><small>@david · 1 hour ago</small></div>
+   </div>
+   <p>Welcome to a new day! What are your plans today? 🌍</p>
+   <div class="post-actions">
+    <button onclick="like(this)">♡ Like <span>18</span></button>
+    <button onclick="comment()">💬 Comment</button>
+    <button onclick="sharePost()">↗ Share</button>
+   </div>
+  </article>
+ </div>
+ <p id="notice"></p>
+</main>
+<nav>
+ <button class="active" onclick="navTo('Home')"><span>⌂</span>Home</button>
+ <button onclick="navTo('Discover')"><span>⌕</span>Discover</button>
+ <button onclick="navTo('Videos')"><span>▷</span>Videos</button>
+ <button onclick="navTo('Messages')"><span>✉</span>Messages</button>
+ <button onclick="navTo('Profile')"><span>♙</span>Profile</button>
+</nav>
+<script>
+function addPost(){
+ const input=document.getElementById('newpost');
+ if(!input.value.trim()){alert('Write something first!');return}
+ const post=document.createElement('article');
+ post.className='post';
+ post.innerHTML='<div class="post-head"><div class="avatar" style="background:#8062d9"></div><div><b>New member</b><br><small>@you · Just now</small></div></div><p></p><div class="post-actions"><button onclick="like(this)">♡ Like <span>0</span></button><button onclick="comment()">💬 Comment</button><button onclick="sharePost()">↗ Share</button></div>';
+ post.querySelector('p').textContent=input.value;
+ document.getElementById('feed').prepend(post);
+ input.value='';
+}
+function like(button){
+ const count=button.querySelector('span');
+ const liked=button.dataset.liked==='true';
+ count.textContent=Number(count.textContent)+(liked?-1:1);
+ button.dataset.liked=String(!liked);
+ button.style.color=liked?'#ddd':'#bd91ff';
+}
+function comment(){alert('Comments feature is coming soon!')}
+function sharePost(){if(navigator.share){navigator.share({title:'TGwatch',text:'Check out TGwatch!'})}else{alert('Sharing is not available on this browser.')}}
+function navTo(page){
+ document.getElementById('notice').textContent=page==='Home'?'Welcome to TGwatch!':page+' section is coming soon.';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+  </html>
+  
